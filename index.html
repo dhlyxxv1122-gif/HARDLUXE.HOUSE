@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#111110" />
+  <meta name="description" content="HardLuxe House — quiet confidence, cut in cotton. A uniform for those who move differently." />
+  <title>HardLuxe House — Objects of desire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <button class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+    <a class="brand-mark" href="#top" aria-label="HardLuxe House home"><span class="logo-crop header-logo"><img src="assets/hardluxe-mark.png" alt=""></span></a>
+    <nav class="main-nav" id="main-nav" aria-label="Navigasi utama"><a href="#collection">Collection</a><a href="#manifesto">Manifesto</a><a href="#contact">Contact</a></nav>
+    <div class="header-tools">
+      <span class="currency"><span class="currency-flag" aria-hidden="true"></span>IDR</span>
+      <a class="tool-icon" href="#collection" aria-label="Lihat favorit" title="Favorit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg></a>
+      <button class="tool-icon bag-icon" id="cart-open" type="button" aria-label="Buka keranjang" title="Keranjang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="bag-count" id="bag-count">0</span></button>
+      <a class="tool-icon" href="mailto:HARDLUX@gmail.com" aria-label="Akun dan kontak" title="Akun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M4.5 21v-2.2a7.5 7.5 0 0 1 15 0V21"/></svg></a>
+      <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg><input id="product-search" type="search" placeholder="Cari" aria-label="Cari produk"></label>
+    </div>
+  </header>
+
+  <div class="cart-overlay" id="cart-overlay" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" hidden>
+    <div class="cart-drawer-head"><div><p class="eyebrow">HARDLUXE HOUSE</p><h2 id="cart-title">Keranjang Anda</h2></div><button class="cart-close" id="cart-close" type="button" aria-label="Tutup keranjang">×</button></div>
+    <div class="cart-items" id="cart-items"></div>
+    <p class="cart-empty" id="cart-empty">Keranjang masih kosong.</p>
+    <div class="cart-drawer-bottom"><fieldset class="payment-options"><legend>Metode pembayaran</legend><label><input type="radio" name="payment-method" value="DANA" checked><span>DANA</span></label><label><input type="radio" name="payment-method" value="GoPay"><span>GoPay</span></label><label><input type="radio" name="payment-method" value="SeaBank"><span>SeaBank</span></label></fieldset><div class="cart-total"><span>Total pesanan</span><strong id="cart-total">Rp 0</strong></div><a class="checkout-button" id="checkout-button" href="https://wa.me/6283137151635" target="_blank" rel="noreferrer">CHECKOUT VIA WHATSAPP <span>↗</span></a><p class="checkout-note">Rincian pesanan akan disiapkan untuk dikirim lewat WhatsApp.</p></div>
+  </aside>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-grain"></div><div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div>
+      <div class="hero-slideshow" aria-label="Koleksi HardLuxe" aria-live="off">
+        <figure class="hero-slide active"><img src="assets/drop-03.jpg" alt="Kaos hitam HardLuxe di atas bebatuan"><figcaption>01 / CALLIGRAPHY TEE</figcaption></figure>
+        <figure class="hero-slide"><img src="assets/drop-02.jpg" alt="Kaos hitam HardLuxe dengan desain grafis emas"><figcaption>02 / GOLD SIGNATURE TEE</figcaption></figure>
+        <figure class="hero-slide"><img src="assets/drop-03.jpg" alt="Kaos hitam HardLuxe difoto di atas bebatuan"><figcaption>03 / CALLIGRAPHY TEE</figcaption></figure>
+        <figure class="hero-slide"><img src="assets/drop-04.jpg" alt="Set hoodie dan celana panjang hitam HardLuxe"><figcaption>04 / SIGNATURE SET</figcaption></figure>
+        <figure class="hero-slide"><img src="assets/drop-05.jpg" alt="Celana panjang hitam HardLuxe dengan desain logo"><figcaption>05 / SIGNATURE PANTS</figcaption></figure>
+        <div class="slide-controls" role="group" aria-label="Pilih foto koleksi">
+          <button class="slide-dot active" type="button" aria-label="Tampilkan foto 1" aria-pressed="true"></button>
+          <button class="slide-dot" type="button" aria-label="Tampilkan foto 2" aria-pressed="false"></button>
+          <button class="slide-dot" type="button" aria-label="Tampilkan foto 3" aria-pressed="false"></button>
+          <button class="slide-dot" type="button" aria-label="Tampilkan foto 4" aria-pressed="false"></button>
+          <button class="slide-dot" type="button" aria-label="Tampilkan foto 5" aria-pressed="false"></button>
+        </div>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow">HL&nbsp; / &nbsp;OBJECTS OF DESIRE&nbsp; / &nbsp;2026</p>
+        <h1>HardLuxe.<br><em>house</em></h1>
+        <p class="hero-copy">Quiet confidence, cut in cotton.<br>A uniform for those who move differently.</p>
+        <a class="round-link" href="#collection"><span class="arrow">↘</span><span>EXPLORE<br>THE DROP</span></a>
+      </div>
+      <span class="hero-index">JAKARTA&nbsp; — &nbsp;EST. 2026</span>
+    </section>
+
+    <div class="ticker" aria-label="Made for the in-between, HardLuxe logo, just language"><div class="ticker-track"><span>✦ &nbsp; MADE FOR THE IN-BETWEEN</span><span>✦ &nbsp; <img class="ticker-logo" src="assets/hardluxe-mark.png" alt="Logo HardLuxe"> &nbsp; JUST LANGUAGE.</span><span>✦ &nbsp; MADE FOR THE IN-BETWEEN</span><span>✦ &nbsp; <img class="ticker-logo" src="assets/hardluxe-mark.png" alt="Logo HardLuxe"> &nbsp; JUST LANGUAGE.</span></div></div>
+
+    <section class="manifesto paper" id="manifesto">
+      <div class="section-aside"><span>THE HARD LUXE CODE</span><span>02 / 04</span></div>
+      <div class="manifesto-content"><h2>Less noise.<br><em>More presence.</em></h2><p>We make essentials with an edge. Every silhouette is considered, every graphic says enough. Designed in Jakarta, worn everywhere you dare to be seen.</p><a class="text-link" href="#collection">READ THE COLLECTION <span>↗</span></a></div>
+    </section>
+
+    <section class="collection dark-section" id="collection">
+      <div class="collection-head"><div><p class="eyebrow">THE FIRST DROP&nbsp; / &nbsp;01—06</p><h2>Objects of<br><em>desire.</em></h2></div><p class="collection-note">Five pieces.<br>One more on the way.</p></div>
+      <div class="product-grid">
+        <a class="product-card" href="#product-detail" data-product="hoodie" aria-label="Lihat Starlight Hoodie">
+          <div class="product-art"><img src="assets/drop-01.jpg" alt="Hoodie hitam HardLuxe dengan detail bintang" loading="lazy"></div>
+          <div class="product-meta"><h3>Starlight Hoodie</h3><span>Rp 150.000</span><span class="buy-label">Beli</span></div>
+        </a>
+        <a class="product-card" href="#product-detail" data-product="gold-tee" aria-label="Lihat Gold Signature Tee">
+          <div class="product-art"><img src="assets/drop-02.jpg" alt="Kaos hitam HardLuxe dengan desain grafis emas" loading="lazy"></div>
+          <div class="product-meta"><h3>Gold Signature Tee</h3><span>Rp 150.000</span><span class="buy-label">Beli</span></div>
+        </a>
+        <a class="product-card" href="#product-detail" data-product="calligraphy-tee" aria-label="Lihat Calligraphy Tee">
+          <div class="product-art"><img src="assets/drop-03.jpg" alt="Kaos hitam HardLuxe difoto di atas bebatuan" loading="lazy"></div>
+          <div class="product-meta"><h3>Calligraphy Tee</h3><span>Rp 150.000</span><span class="buy-label">Beli</span></div>
+        </a>
+        <a class="product-card" href="#product-detail" data-product="signature-set" aria-label="Lihat Signature Set">
+          <div class="product-art"><img src="assets/drop-04.jpg" alt="Set hoodie dan celana panjang hitam HardLuxe" loading="lazy"></div>
+          <div class="product-meta"><h3>Signature Set</h3><span>Rp 150.000</span><span class="buy-label">Beli</span></div>
+        </a>
+        <a class="product-card" href="#product-detail" data-product="signature-pants" aria-label="Lihat Signature Pants">
+          <div class="product-art"><img src="assets/drop-05.jpg" alt="Celana panjang hitam HardLuxe dengan desain logo" loading="lazy"></div>
+          <div class="product-meta"><h3>Signature Pants</h3><span>Rp 150.000</span><span class="buy-label">Beli</span></div>
+        </a>
+        <div class="product-card coming-soon" aria-label="Produk baru segera hadir" aria-disabled="true">
+          <div class="product-art coming-art"><span class="coming-number">06 / NEXT DROP</span><img src="assets/hardluxe-mark.png" alt=""><span class="coming-label">COMING SOON</span></div>
+          <div class="product-meta"><h3>Coming Soon / 06</h3><span class="release-label">Segera hadir</span></div>
+        </div>
+      </div>
+      <p class="search-empty" id="search-empty" hidden>Produk tidak ditemukan.</p>
+    </section>
+
+    <section class="product-detail" id="product-detail">
+      <div class="detail-gallery" id="detail-art"><img class="detail-main-image" id="detail-main-image" src="assets/drop-01.jpg" alt="Starlight Hoodie"><div class="detail-thumbnails" id="detail-thumbnails"></div></div>
+      <div class="detail-copy"><p class="eyebrow">SELECTED OBJECT / <span id="product-number">01</span></p><div class="detail-title-row"><div><span class="stock-badge">Ada Stok</span><h2 id="product-title">Starlight Hoodie</h2></div><button class="detail-favorite" id="detail-favorite" type="button" aria-label="Tambahkan ke favorit" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"/></svg></button></div><p class="detail-price">Rp 150.000</p>
+        <div class="choice-row"><span>COLOUR / <span id="colour-name">BLACK</span></span><div class="swatches"><button class="swatch selected" data-colour="black" aria-label="Warna hitam"></button><button class="swatch white-swatch" data-colour="white" aria-label="Warna putih"></button></div></div>
+        <div class="choice-row size-row"><span>SIZE</span><div class="sizes"><button>S</button><button class="selected">M</button><button>L</button><button>XL</button></div></div>
+        <div class="quantity-row"><span>JUMLAH</span><div class="quantity-control"><button type="button" data-quantity="minus" aria-label="Kurangi jumlah">−</button><output id="quantity-value">1</output><button type="button" data-quantity="plus" aria-label="Tambah jumlah">+</button></div></div>
+        <button class="cart-button" id="cart-button" type="button">TAMBAH KE KERANJANG</button>
+        <a class="order-button" id="order-link" href="https://wa.me/6283137151635?text=Halo%20HardLuxe%2C%20saya%20ingin%20order%20Starlight%20Hoodie%20size%20M%20warna%20Black." target="_blank" rel="noreferrer"><span>BELI SEKARANG / WHATSAPP</span><span>↗</span></a>
+        <p class="cart-notice" id="cart-notice" aria-live="polite"></p>
+        <div class="detail-information"><div class="information-block"><h3>Deskripsi</h3><p class="detail-description" id="product-description">Limited HardLuxe piece.</p></div><div class="shipping-block"><h3>Pengiriman</h3><p>Pesanan dikirim dalam 2–4 hari setelah pembayaran dikonfirmasi.</p></div></div>
+      </div>
+    </section>
+
+    <section class="lookbook dark-section">
+      <div class="lookbook-center"><p class="lookbook-phrase">Bukan sekadar terlihat.<br><em>Diingat.</em></p></div>
+    </section>
+
+    <footer class="footer dark-section" id="contact"><a class="footer-logo" href="#top" aria-label="HardLuxe House home"><img src="assets/hardluxe-mark.png" alt="Logo HardLuxe"></a><div class="footer-column"><p class="eyebrow">COME CLOSER</p><a href="mailto:HARDLUX@gmail.com">HARDLUX@gmail.com</a></div><div class="footer-column"><p class="eyebrow">FOLLOW THE TRACE</p><a href="https://instagram.com/hardluxe.house" target="_blank" rel="noreferrer">@hardluxe.house&nbsp; ↗</a></div><div class="footer-column payment-column"><p class="eyebrow">PAYMENT METHODS</p><div class="payment-list"><span>DANA</span><span>GoPay</span><span>SeaBank</span></div></div><span class="copyright">© HARDLUXE HOUSE 2026</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
