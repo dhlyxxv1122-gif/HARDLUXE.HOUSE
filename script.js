@@ -1,9 +1,9 @@
 const products = {
   'black-diamon-zip-hoodie': { number: '06', title: 'Black Diamon Zip Hoodie', price: 300000, description: 'Zip hoodie hitam HardLuxe dengan detail diamond pada hood dan grafis HL di bagian depan.', images: ['assets/black-diamon-zip-hoodie.png'] },
   hoodie: { number: '01', title: 'Starlight Hoodie', price: 300000, description: 'Hoodie hitam dengan logo HardLuxe dan detail bintang.', images: ['assets/drop-01.jpg', 'assets/drop-04.jpg'] },
-  'gold-tee': { number: '02', title: 'Gold Signature Tee', price: 150000, description: 'Kaos hitam HardLuxe dengan grafis signature warna emas.', images: ['assets/drop-02.jpg', 'assets/drop-03.jpg'] },
-  'calligraphy-tee': { number: '03', title: 'Calligraphy Tee', price: 150000, description: 'Kaos hitam HardLuxe dengan grafis calligraphy.', images: ['assets/drop-03.jpg', 'assets/drop-02.jpg'] },
-  'signature-set': { number: '04', title: 'Signature Set', price: 150000, description: 'Set hoodie dan celana panjang hitam HardLuxe.', images: ['assets/drop-04.jpg', 'assets/drop-05.jpg'] },
+  'gold-tee': { number: '02', title: 'Gold Signature Tee', price: 120000, description: 'Kaos hitam HardLuxe dengan grafis signature warna emas.', images: ['assets/drop-02.jpg', 'assets/drop-03.jpg'] },
+  'calligraphy-tee': { number: '03', title: 'Calligraphy Tee', price: 120000, description: 'Kaos hitam HardLuxe dengan grafis calligraphy.', images: ['assets/drop-03.jpg', 'assets/drop-02.jpg'] },
+  'signature-set': { number: '04', title: 'Signature Set', price: 350000, description: 'Set hoodie dan celana panjang hitam HardLuxe.', images: ['assets/drop-04.jpg', 'assets/drop-05.jpg'] },
   'signature-pants': { number: '05', title: 'Signature Pants', price: 150000, description: 'Celana panjang hitam HardLuxe dengan desain logo.', images: ['assets/drop-05.jpg', 'assets/drop-04.jpg'] }
 };
 
