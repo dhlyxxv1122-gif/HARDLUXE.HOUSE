@@ -229,3 +229,23 @@ document.querySelector('.hero-slideshow').addEventListener('mouseleave', startSl
 renderProduct();
 startSlideshow();
 renderCart();
+
+const headerMark = document.querySelector('.brand-mark');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let logoFramePending = false;
+
+function updateHeaderMark() {
+  const progress = Math.min(1, Math.max(0, window.scrollY / 160));
+  const position = reducedMotion.matches ? (progress > 0 ? 1 : 0) : progress;
+  headerMark.style.left = `calc(${100 - position * 50}% - ${27 * (1 - position)}px)`;
+  logoFramePending = false;
+}
+
+window.addEventListener('scroll', () => {
+  if (!logoFramePending) {
+    logoFramePending = true;
+    window.requestAnimationFrame(updateHeaderMark);
+  }
+}, { passive: true });
+reducedMotion.addEventListener('change', updateHeaderMark);
+updateHeaderMark();
