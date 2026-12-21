@@ -48,3 +48,7 @@
 .payment-mastercard{flex-direction:column;gap:3px;font-size:9px;letter-spacing:0}
 .payment-mastercard:before{content:"";width:36px;height:19px;background:radial-gradient(circle at 10px 9px,#151515 0 9px,transparent 9.5px),radial-gradient(circle at 26px 9px,#151515 0 9px,transparent 9.5px)}
 .payment-options{max-height:210px;overflow:auto}
+
+.payment-strip{background:transparent;color:#fff;border:0}
+.payment-strip h2,.payment-mark{color:#fff}
+.payment-mastercard:before{background:radial-gradient(circle at 10px 9px,#fff 0 9px,transparent 9.5px),radial-gradient(circle at 26px 9px,#fff 0 9px,transparent 9.5px)}
