@@ -1,10 +1,14 @@
 const products = {
-  hoodie: { number: '01', title: 'Starlight Hoodie', description: 'Hoodie hitam dengan logo HardLuxe dan detail bintang.', images: ['assets/drop-01.jpg', 'assets/drop-04.jpg'] },
-  'gold-tee': { number: '02', title: 'Gold Signature Tee', description: 'Kaos hitam HardLuxe dengan grafis signature warna emas.', images: ['assets/drop-02.jpg', 'assets/drop-03.jpg'] },
-  'calligraphy-tee': { number: '03', title: 'Calligraphy Tee', description: 'Kaos hitam HardLuxe dengan grafis calligraphy.', images: ['assets/drop-03.jpg', 'assets/drop-02.jpg'] },
-  'signature-set': { number: '04', title: 'Signature Set', description: 'Set hoodie dan celana panjang hitam HardLuxe.', images: ['assets/drop-04.jpg', 'assets/drop-05.jpg'] },
-  'signature-pants': { number: '05', title: 'Signature Pants', description: 'Celana panjang hitam HardLuxe dengan desain logo.', images: ['assets/drop-05.jpg', 'assets/drop-04.jpg'] }
+  hoodie: { number: '01', title: 'Starlight Hoodie', price: 300000, description: 'Hoodie hitam dengan logo HardLuxe dan detail bintang.', images: ['assets/drop-01.jpg', 'assets/drop-04.jpg'] },
+  'gold-tee': { number: '02', title: 'Gold Signature Tee', price: 150000, description: 'Kaos hitam HardLuxe dengan grafis signature warna emas.', images: ['assets/drop-02.jpg', 'assets/drop-03.jpg'] },
+  'calligraphy-tee': { number: '03', title: 'Calligraphy Tee', price: 150000, description: 'Kaos hitam HardLuxe dengan grafis calligraphy.', images: ['assets/drop-03.jpg', 'assets/drop-02.jpg'] },
+  'signature-set': { number: '04', title: 'Signature Set', price: 150000, description: 'Set hoodie dan celana panjang hitam HardLuxe.', images: ['assets/drop-04.jpg', 'assets/drop-05.jpg'] },
+  'signature-pants': { number: '05', title: 'Signature Pants', price: 150000, description: 'Celana panjang hitam HardLuxe dengan desain logo.', images: ['assets/drop-05.jpg', 'assets/drop-04.jpg'] }
 };
+
+function formatPrice(price) {
+  return `Rp ${price.toLocaleString('id-ID')}`;
+}
 
 let activeProduct = 'hoodie';
 let activeColour = 'Black';
@@ -18,6 +22,7 @@ function renderProduct() {
   document.querySelector('#product-number').textContent = product.number;
   document.querySelector('#product-title').textContent = product.title;
   document.querySelector('#product-description').textContent = product.description;
+  document.querySelector('.detail-price').textContent = formatPrice(product.price);
   activeImage = Math.min(activeImage, product.images.length - 1);
   const mainImage = document.querySelector('#detail-main-image');
   mainImage.src = product.images[activeImage];
@@ -30,7 +35,7 @@ function renderProduct() {
   const isFavorite = favorites.includes(activeProduct);
   favoriteButton.setAttribute('aria-pressed', String(isFavorite));
   favoriteButton.setAttribute('aria-label', isFavorite ? 'Hapus dari favorit' : 'Tambahkan ke favorit');
-  const msg = `Halo HardLuxe, saya ingin order ${product.title}, jumlah ${quantity}, size ${activeSize}, warna ${activeColour}. Harga Rp 150.000.`;
+  const msg = `Halo HardLuxe, saya ingin order ${product.title}, jumlah ${quantity}, size ${activeSize}, warna ${activeColour}. Harga ${formatPrice(product.price)}.`;
   document.querySelector('#order-link').href = `https://wa.me/6283137151635?text=${encodeURIComponent(msg)}`;
 }
 
@@ -90,17 +95,17 @@ function renderCart() {
   const cart = readCart();
   const entries = Object.entries(cart);
   const totalQuantity = entries.reduce((sum, [, item]) => sum + item.quantity, 0);
-  const total = totalQuantity * 150000;
+  const total = entries.reduce((sum, [, item]) => sum + products[item.product].price * item.quantity, 0);
   document.querySelector('#bag-count').textContent = totalQuantity;
   document.querySelector('#cart-empty').hidden = entries.length > 0;
   document.querySelector('#cart-drawer').classList.toggle('is-empty', entries.length === 0);
   document.querySelector('#cart-items').innerHTML = entries.map(([lineId, item]) => {
     const product = products[item.product];
-    return `<article class="cart-item"><img src="${product.images[0]}" alt=""><div class="cart-item-info"><h3>${product.title}</h3><p>Ukuran ${item.size} · ${item.colour}</p><strong>Rp 150.000</strong></div><div class="cart-item-actions"><div class="cart-item-qty"><button type="button" data-cart-change="-1" data-cart-id="${lineId}" aria-label="Kurangi ${product.title}">−</button><span>${item.quantity}</span><button type="button" data-cart-change="1" data-cart-id="${lineId}" aria-label="Tambah ${product.title}">+</button></div><button class="cart-item-remove" type="button" data-cart-remove="${lineId}">Hapus</button></div></article>`;
+    return `<article class="cart-item"><img src="${product.images[0]}" alt=""><div class="cart-item-info"><h3>${product.title}</h3><p>Ukuran ${item.size} · ${item.colour}</p><strong>${formatPrice(product.price)}</strong></div><div class="cart-item-actions"><div class="cart-item-qty"><button type="button" data-cart-change="-1" data-cart-id="${lineId}" aria-label="Kurangi ${product.title}">−</button><span>${item.quantity}</span><button type="button" data-cart-change="1" data-cart-id="${lineId}" aria-label="Tambah ${product.title}">+</button></div><button class="cart-item-remove" type="button" data-cart-remove="${lineId}">Hapus</button></div></article>`;
   }).join('');
-  document.querySelector('#cart-total').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+  document.querySelector('#cart-total').textContent = formatPrice(total);
   const lines = entries.map(([, item]) => `${products[item.product].title} × ${item.quantity} — size ${item.size}, warna ${item.colour}`);
-  const message = `Halo HardLuxe, saya ingin checkout:\n${lines.join('\n')}\nTotal: Rp ${total.toLocaleString('id-ID')}\nMetode pembayaran: ${paymentMethod}.`;
+  const message = `Halo HardLuxe, saya ingin checkout:\n${lines.join('\n')}\nTotal: ${formatPrice(total)}\nMetode pembayaran: ${paymentMethod}.`;
   document.querySelector('#checkout-button').href = `https://wa.me/6283137151635?text=${encodeURIComponent(message)}`;
   document.querySelector('#checkout-button').hidden = entries.length === 0;
 }
