@@ -237,7 +237,7 @@ let logoFramePending = false;
 function updateHeaderMark() {
   const progress = Math.min(1, Math.max(0, window.scrollY / 160));
   const position = reducedMotion.matches ? (progress > 0 ? 1 : 0) : progress;
-  headerMark.style.left = `calc(${100 - position * 50}% - ${27 * (1 - position)}px)`;
+  headerMark.style.left = `calc(${position * 50}% + ${64 * (1 - position)}px)`;
   logoFramePending = false;
 }
 

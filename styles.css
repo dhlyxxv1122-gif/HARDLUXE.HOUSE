@@ -30,9 +30,9 @@
 .ticker-logo{background:#eeeae2;border-radius:50%;padding:3px;opacity:1}.coming-art img{background:#eeeae2;border-radius:50%;padding:14px;opacity:1}.footer-logo{background:#eeeae2;border-radius:50%;padding:14px}
 .header-logo{background:#eeeae2;border-radius:50%;padding:5px}
 
-/* The header mark travels from the right edge toward the center as the page scrolls. */
-.brand-mark{left:calc(100% - 27px);top:50%;transform:translate(-50%,-50%);z-index:13}
-.header-tools{margin-right:46px}
+/* The header mark travels from beside the menu toward the center as the page scrolls. */
+.brand-mark{left:64px;top:50%;transform:translate(-50%,-50%);z-index:13}
+
 @media(max-width:480px){
   .search-box{width:32px;padding:0 8px}
   .search-box input{width:0;opacity:0;padding:0}
