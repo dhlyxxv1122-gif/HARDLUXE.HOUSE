@@ -233,20 +233,51 @@ renderCart();
 
 const headerMark = document.querySelector('.brand-mark');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let logoFramePending = false;
 
-function updateHeaderMark() {
-  const progress = Math.min(1, Math.max(0, window.scrollY / 160));
-  const position = reducedMotion.matches ? (progress > 0 ? 1 : 0) : progress;
-  headerMark.style.left = `calc(${position * 50}% + ${64 * (1 - position)}px)`;
-  logoFramePending = false;
+function scrollProgress() {
+  const progress = Math.min(1, Math.max(0, window.scrollY / 240));
+  return progress * progress * (3 - 2 * progress);
 }
 
-window.addEventListener('scroll', () => {
-  if (!logoFramePending) {
-    logoFramePending = true;
-    window.requestAnimationFrame(updateHeaderMark);
+let logoPosition = scrollProgress();
+let logoFrame = 0;
+let lastFrameTime = 0;
+
+function drawHeaderMark() {
+  const offset = (64 - window.innerWidth / 2) * (1 - logoPosition);
+  headerMark.style.left = '50%';
+  headerMark.style.transform = `translate(calc(-50% + ${offset}px), -50%)`;
+}
+
+function animateHeaderMark(time) {
+  const elapsed = lastFrameTime ? Math.min(50, time - lastFrameTime) : 16;
+  lastFrameTime = time;
+  const target = scrollProgress();
+  logoPosition += (target - logoPosition) * (1 - Math.exp(-elapsed / 85));
+  if (Math.abs(target - logoPosition) < 0.001) {
+    logoPosition = target;
+    logoFrame = 0;
+    lastFrameTime = 0;
+  } else {
+    logoFrame = window.requestAnimationFrame(animateHeaderMark);
   }
-}, { passive: true });
+  drawHeaderMark();
+}
+
+function updateHeaderMark() {
+  if (reducedMotion.matches) {
+    if (logoFrame) window.cancelAnimationFrame(logoFrame);
+    logoFrame = 0;
+    lastFrameTime = 0;
+    logoPosition = window.scrollY > 0 ? 1 : 0;
+    drawHeaderMark();
+  } else if (!logoFrame) {
+    logoFrame = window.requestAnimationFrame(animateHeaderMark);
+  }
+}
+
+window.addEventListener('scroll', updateHeaderMark, { passive: true });
+window.addEventListener('resize', drawHeaderMark);
 reducedMotion.addEventListener('change', updateHeaderMark);
+drawHeaderMark();
 updateHeaderMark();
