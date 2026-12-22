@@ -1,4 +1,5 @@
 const products = {
+  'black-hardluxe-signature-tee': { number: '07', title: 'Black HardLuxe Signature Tee', price: 140000, description: 'Kaos hitam HardLuxe dengan grafis putih dan detail garis pada bahu.', images: ['assets/black-hardluxe-signature-tee.png'] },
   'black-diamon-zip-hoodie': { number: '06', title: 'Black Diamon Zip Hoodie', price: 300000, description: 'Zip hoodie hitam HardLuxe dengan detail diamond pada hood dan grafis HL di bagian depan.', images: ['assets/black-diamon-zip-hoodie.png'] },
   hoodie: { number: '01', title: 'Starlight Hoodie', price: 299000, description: 'Hoodie hitam dengan logo HardLuxe dan detail bintang.', images: ['assets/drop-01.jpg', 'assets/drop-04.jpg'] },
   'gold-tee': { number: '02', title: 'Gold Signature Tee', price: 120000, description: 'Kaos hitam HardLuxe dengan grafis signature warna emas.', images: ['assets/drop-02.jpg', 'assets/drop-03.jpg'] },
